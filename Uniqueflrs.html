@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC TROUBLESHOOTING 10 INPUT OUTPUT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .venn-container {
+            position: relative;
+            width: 600px;
+            height: 450px;
+            margin: 2rem auto;
+        }
+        
+        .venn-circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .venn-circle:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+        }
+        
+        .input-circle {
+            background: linear-gradient(45deg, #4facfe 0%, #00f2fe 100%);
+            width: 280px;
+            height: 280px;
+            top: 80px;
+            left: 50px;
+        }
+        
+        .output-circle {
+            background: linear-gradient(45deg, #ff758c 0%, #ff7eb3 100%);
+            width: 280px;
+            height: 280px;
+            top: 80px;
+            right: 50px;
+        }
+        
+        .io-circle {
+            background: linear-gradient(45deg, #743ad5 0%, #d53a9d 100%);
+            width: 280px;
+            height: 280px;
+            top: 200px;
+            left: 160px;
+        }
+        
+        .intersection {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            z-index: 100;
+            max-width: 300px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+        
+        .intersection.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        
+        .device-list {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .device-list.visible {
+            max-height: 500px;
+        }
+        
+        .device-item {
+            background: white;
+            margin: 0.5rem 0;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+        
+        .device-item:hover {
+            transform: translateX(5px);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen py-8 px-4">
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-4">
+                Computer Devices Venn Diagram
+            </h1>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                10 INPUT OUTPUT DEVICES
+            </p>
+        </div>
+
+        <!-- Visualization Section -->
+        <div class="bg-white rounded-2xl p-8 shadow-xl mb-12">
+            <div class="venn-container">
+                <!-- Venn Diagram Circles -->
+                <div class="venn-circle input-circle floating" data-type="input">
+                    <span class="text-xl">Input Devices</span>
+                </div>
+                <div class="venn-circle output-circle floating" data-type="output">
+                    <span class="text-xl">Output Devices</span>
+                </div>
+                <div class="venn-circle io-circle floating" data-type="io">
+                    <span class="text-xl">I/O Devices</span>
+                </div>
+                
+                <!-- Intersection Info Box -->
+                <div id="intersectionInfo" class="intersection">
+                    <h3 class="font-bold text-lg mb-3" id="intersectionTitle"></h3>
+                    <p id="intersectionDescription" class="text-sm text-gray-600 mb-3"></p>
+                    <div id="intersectionDevices" class="text-sm"></div>
+                </div>
+            </div>
+            
+            <!-- Device Lists -->
+            <div class="grid md:grid-cols-3 gap-6 mt-12">
+                <!-- Input Devices -->
+                <div class="bg-gray-50 rounded-xl p-6">
+                    <h3 class="text-xl font-bold text-blue-600 mb-4 cursor-pointer flex items-center justify-between" onclick="toggleList('inputList')">
+                        Input Devices (9)
+                        <span>▼</span>
+                    </h3>
+                    <div id="inputList" class="device-list visible">
+                        <div class="device-item">1. Keyboard</div>
+                        <div class="device-item">2. Mouse</div>
+                        <div class="device-item">3. Scanner</div>
+                        <div class="device-item">4. Microphone</div>
+                        <div class="device-item">5. Webcam</div>
+                        <div class="device-item">6. Joystick</div>
+                        <div class="device-item">7. Trackball</div>
+                        <div class="device-item">8. Light pen</div>
+                        <div class="device-item">9. Graphics tablet</div>
+                        <div class="device-item">10. Barcode reader</div>
+                        <div class="device-item">11. Touchscreen (input)</div>
+                        <div class="device-item">12. Digital camera</div>
+                        <div class="device-item">13. Magnetic stripe reader</div>
+                        <div class="device-item">14. Biometric scanner</div>
+                        <div class="device-item">15. Game controller</div>
+                        <div class="device-item">16. Remote control</div>
+                        <div class="device-item">17. Stylus</div>
+                        <div class="device-item">18. Voice recognition system</div>
+                        <div class="device-item">19. Optical mark reader (OMR)</div>
+                        <div class="device-item">20. MIDI keyboard</div>
+                    </div>
+                </div>
+                
+                <!-- Output Devices -->
+                <div class="bg-gray-50 rounded-xl p-6">
+                    <h3 class="text-xl font-bold text-pink-600 mb-4 cursor-pointer flex items-center justify-between" onclick="toggleList('outputList')">
+                        Output Devices (9)
+                        <span>▼</span>
+                    </h3>
+                    <div id="outputList" class="device-list visible">
+                        <div class="device-item">1. Monitor</div>
+                        <div class="device-item">2. Printer</div>
+                        <div class="device-item">3. Speakers</div>
+                        <div class="device-item">4. Headphones</div>
+                        <div class="device-item">5. Projector</div>
+                        <div class="device-item">6. Plotter</div>
+                        <div class="device-item">7. LED display</div>
+                        <div class="device-item">8. LCD display</div>
+                        <div class="device-item">9. Braille reader</div>
+                        <div class="device-item">10. Fax machine (output)</div>
+                        <div class="device-item">11. Sound card (output)</div>
+                        <div class="device-item">12. TV screen</div>
+                        <div class="device-item">13. Digital signage</div>
+                        <div class="device-item">14. Haptic feedback device</div>
+                        <div class="device-item">15. Voice synthesizer</div>
+                        <div class="device-item">16. External storage (output)</div>
+                        <div class="device-item">17. Data projector</div>
+                        <div class="device-item">18. 3D printer</div>
+                        <div class="device-item">19. Monitor touchscreen (output)</div>
+                        <div class="device-item">20. Smart lights</div>
+                    </div>
+                </div>
+                
+                <!-- I/O Devices -->
+                <div class="bg-gray-50 rounded-xl p-6">
+                    <h3 class="text-xl font-bold text-purple-600 mb-4 cursor-pointer flex items-center justify-between" onclick="toggleList('ioList')">
+                        I/O Devices (9)
+                        <span>▼</span>
+                    </h3>
+                    <div id="ioList" class="device-list visible">
+                        <div class="device-item">1. Touchscreen (both)</div>
+                        <div class="device-item">2. Network card (NIC)</div>
+                        <div class="device-item">3. Modem</div>
+                        <div class="device-item">4. External hard drive</div>
+                        <div class="device-item">5. USB flash drive</div>
+                        <div class="device-item">6. CD/DVD drive (read/write)</div>
+                        <div class="device-item">7. Multifunction printer</div>
+                        <div class="device-item">8. Fax machine (send/receive)</div>
+                        <div class="device-item">9. Webcam with microphone</div>
+                        <div class="device-item">10. Smart card reader/writer</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Explanation Section -->
+        <div class="bg-white rounded-2xl p-8 shadow-xl">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800">Understanding Device Classification</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-3 text-blue-600">Input Devices</h3>
+                    <p class="text-gray-600 mb-4">
+                        Input devices are hardware components that allow users to enter data and commands into a computer system. They convert user actions or environmental data into digital information that the computer can process.
+                    </p>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4cba1b1a-5b85-4058-962e-19c3ddb8e855.png" alt="Modern computer setup showing keyboard, mouse, and webcam as input devices with blue accent lighting" class="rounded-lg shadow-md w-full" />
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-3 text-pink-600">Output Devices</h3>
+                    <p class="text-gray-600 mb-4">
+                        Output devices display or present the results of computer processing. They convert digital information from the computer into a form that humans can perceive, such as visual displays, audio output, or printed material.
+                    </p>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c556f790-f26d-42cd-be89-bb85b02e7063.png" alt="Computer monitor displaying graphics with speakers and printer as output devices in an office setting" class="rounded-lg shadow-md w-full" />
+                </div>
+            </div>
+            <div class="mt-8 text-center">
+                <h3 class="text-lg font-semibold mb-3 text-purple-600">Input/Output Devices</h3>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Input/Output (I/O) devices can both send data to and receive data from a computer. These versatile components bridge the gap between the computer and its environment, allowing for bidirectional communication and data transfer.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Intersection data
+        const intersectionData = {
+            input: {
+                title: "Input Devices",
+                description: "Devices that send data to the computer",
+                devices: "Keyboards, mice, scanners, microphones, webcams, and other devices that provide input to the computer system."
+            },
+            output: {
+                title: "Output Devices",
+                description: "Devices that receive data from the computer",
+                devices: "Monitors, printers, speakers, projectors, and other devices that display or present computer output."
+            },
+            io: {
+                title: "Input/Output Devices",
+                description: "Devices that both send and receive data",
+                devices: "Touchscreens, network cards, external storage, and multifunction devices that handle both input and output operations."
+            }
+        };
+
+        // Show intersection info
+        document.querySelectorAll('.venn-circle').forEach(circle => {
+            circle.addEventListener('click', function() {
+                const type = this.getAttribute('data-type');
+                const info = intersectionData[type];
+                
+                const infoBox = document.getElementById('intersectionInfo');
+                document.getElementById('intersectionTitle').textContent = info.title;
+                document.getElementById('intersectionDescription').textContent = info.description;
+                document.getElementById('intersectionDevices').textContent = info.devices;
+                
+                // Position the info box near the clicked circle
+                const rect = this.getBoundingClientRect();
+                infoBox.style.left = (rect.left + rect.width/2 - 150) + 'px';
+                infoBox.style.top = (rect.top - 200) + 'px';
+                
+                infoBox.classList.add('visible');
+            });
+        });
+
+        // Hide info box when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.venn-circle') && !e.target.closest('#intersectionInfo')) {
+                document.getElementById('intersectionInfo').classList.remove('visible');
+            }
+        });
+
+        // Toggle device lists
+        function toggleList(listId) {
+            const list = document.getElementById(listId);
+            list.classList.toggle('visible');
+            
+            const header = list.previousElementSibling;
+            const arrow = header.querySelector('span');
+            arrow.textContent = list.classList.contains('visible') ? '▼' : '▶';
+        }
+
+        // Make circles responsive
+        function adjustVennDiagram() {
+            if (window.innerWidth < 768) {
+                document.querySelector('.venn-container').style.transform = 'scale(0.7)';
+            } else {
+                document.querySelector('.venn-container').style.transform = 'scale(1)';
+            }
+        }
+
+        window.addEventListener('resize', adjustVennDiagram);
+        adjustVennDiagram();
+    </script>
+</body>
+</html>
+
